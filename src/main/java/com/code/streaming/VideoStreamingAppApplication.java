@@ -1,13 +1,13 @@
-package com.code.gcp.gcp_study;
+package com.code.streaming;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class GcpStudyApplication {
+public class VideoStreamingAppApplication {
 
 	public static void main(String[] args) {
-		SpringApplication.run(GcpStudyApplication.class, args);
+		SpringApplication.run(VideoStreamingAppApplication.class, args);
 	}
 
 }

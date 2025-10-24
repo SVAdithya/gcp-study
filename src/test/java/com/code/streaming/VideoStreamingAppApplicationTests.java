@@ -1,10 +1,10 @@
-package com.code.gcp.gcp_study;
+package com.code.streaming;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
-class GcpStudyApplicationTests {
+class VideoStreamingAppApplicationTests {
 
 	@Test
 	void contextLoads() {

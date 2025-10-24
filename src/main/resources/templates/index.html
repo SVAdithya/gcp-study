@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Video Stream</title>
+</head>
+<body>
+<h1>Video List</h1>
+<ul>
+    <li th:each="video : ${videos}">
+        <a th:href="@{/videos/{title}(title=${video})}" th:text="${video}"></a>
+    </li>
+</ul>
+</body>
+</html>
