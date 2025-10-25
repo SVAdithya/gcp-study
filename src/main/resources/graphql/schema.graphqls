@@ -1,0 +1,9 @@
+type Video {
+    title: String
+    contentLength: Int
+    streamingUrl: String
+}
+
+type Query {
+    video(title: String): Video
+}

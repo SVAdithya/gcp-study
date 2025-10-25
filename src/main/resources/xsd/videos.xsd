@@ -1,0 +1,30 @@
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:tns="http://www.code.com/streaming/video"
+           targetNamespace="http://www.code.com/streaming/video"
+           elementFormDefault="qualified">
+
+    <xs:element name="GetVideoRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="title" type="xs:string"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="GetVideoResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="video" type="tns:video"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:complexType name="video">
+        <xs:sequence>
+            <xs:element name="title" type="xs:string"/>
+            <xs:element name="contentLength" type="xs:long"/>
+            <xs:element name="streamingUrl" type="xs:string"/>
+        </xs:sequence>
+    </xs:complexType>
+
+</xs:schema>

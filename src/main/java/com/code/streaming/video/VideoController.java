@@ -22,13 +22,7 @@ public class VideoController {
 
     @GetMapping("/")
     public String listVideos(Model model) throws IOException {
-        model.addAttribute("videos", videoService.listVideos());
+        model.addAttribute("videos", videoService.getVideoMetadata());
         return "index";
-    }
-
-    @GetMapping(value = "/videos/{title}", produces = "video/mp4")
-    @ResponseBody
-    public ResponseEntity<Resource> streamVideo(@PathVariable String title, @RequestHeader(required = false) String range) throws IOException {
-        return videoService.streamVideo(title, range);
     }
 }

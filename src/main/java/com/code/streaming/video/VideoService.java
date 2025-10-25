@@ -21,11 +21,31 @@ public class VideoService {
         this.resourceResolver = resourceResolver;
     }
 
-    public List<String> listVideos() throws IOException {
+    public List<VideoMetadata> getVideoMetadata() throws IOException {
         Resource[] resources = resourceResolver.getResources("classpath:static/videos/*");
         return Arrays.stream(resources)
-                .map(Resource::getFilename)
+                .map(resource -> {
+                    try {
+                        return new VideoMetadata(resource.getFilename(), resource.contentLength());
+                    } catch (IOException e) {
+                        throw new RuntimeException(e);
+                    }
+                })
                 .collect(Collectors.toList());
+    }
+
+    public Video getVideo(String title) {
+        try {
+            Resource resource = resourceResolver.getResource("classpath:static/videos/" + title);
+            long resourceLength = resource.contentLength();
+            Video video = new Video();
+            video.setTitle(title);
+            video.setContentLength(resourceLength);
+            video.setStreamingUrl("/rest/videos/" + title);
+            return video;
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     public ResponseEntity<Resource> streamVideo(String title, String range) throws IOException {

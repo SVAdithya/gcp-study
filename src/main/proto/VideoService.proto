@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_package = "com.code.streaming.video";
+option java_outer_classname = "VideoProto";
+
+package video;
+
+service VideoService {
+  rpc getVideo (VideoRequest) returns (VideoResponse) {}
+}
+
+message VideoRequest {
+  string title = 1;
+}
+
+message VideoResponse {
+  string title = 1;
+  int64 contentLength = 2;
+  string streamingUrl = 3;
+}
